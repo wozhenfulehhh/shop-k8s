@@ -1,0 +1,51 @@
+# 方案 1 的示例：如何将 mysql.yaml 改造为直接使用 hostPath
+# 注意：你需要把这种写法覆盖到现有的 k8s/mysql.yaml 和 k8s/backend.yaml 中
+# 这里把最上面那段 kind: PersistentVolumeClaim 删掉了！
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: shop-mysql
+spec:
+  selector:
+    matchLabels:
+      app: shop-mysql
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app: shop-mysql
+    spec:
+      # 【关键1】这里写死节点名称，防止Pod飘移到另一台机器导致读不到本机的数据
+      # 你可以通过 kubectl get nodes 查看你的节点确切名称，例如换成你的 master 或者 worker 的名字
+      nodeName: my-k8s-node-1 
+      containers:
+      - image: shop-mysql:v2
+        name: mysql
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: MYSQL_ROOT_PASSWORD
+          value: "123456"
+        ports:
+        - containerPort: 3306
+          name: mysql
+        volumeMounts:
+        - name: mysql-local-storage
+          mountPath: /var/lib/mysql
+      volumes:
+      # 【关键2】使用 hostPath 替代 persistentVolumeClaim
+      - name: mysql-local-storage
+        hostPath:
+          path: /data/k8s/mysql       # 宿主机上真实的目录位置
+          type: DirectoryOrCreate     # 如果目录不存在，K8s 会尝试自动创建
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mysql-service
+spec:
+  ports:
+  - port: 3306
+  selector:
+    app: shop-mysql

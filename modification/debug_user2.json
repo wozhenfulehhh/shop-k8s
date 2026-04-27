@@ -1,0 +1,1 @@
+{"code":"200","msg":"请求成功","data":{"id":2,"username":"tom","password":"123","name":"汤姆","phone":"13988776699","email":"jerry@qq.com","address":"北京","avatar":"http://localhost:9999/file/download/汤姆.jpg","sex":"男","age":"24","infos":"我爱你，亲爱的姑娘","role":"USER","token":null,"newPassword":null}}

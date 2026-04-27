@@ -1,0 +1,11 @@
+FROM mysql:8.0
+
+# 预设环境变量 (去掉了硬编码密码，留给 compose 在运行时注入更安全)
+ENV MYSQL_DATABASE=bli_mall
+ENV TZ=Asia/Shanghai
+
+# 【核心动作】将您本地的 sql 脚本直接“烤”进镜像里
+# Docker 的 MySQL 镜像有一个机制：启动时会自动执行 /docker-entrypoint-initdb.d/ 里的 sql 脚本
+COPY sql/ /docker-entrypoint-initdb.d/
+
+EXPOSE 3306

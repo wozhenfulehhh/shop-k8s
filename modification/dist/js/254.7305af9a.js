@@ -1,0 +1,2 @@
+"use strict";(self["webpackChunkvue"]=self["webpackChunkvue"]||[]).push([[254],{254:function(e,t,n){n.r(t),n.d(t,{default:function(){return a}});var u=function(){var e=this,t=e._self._c;return t("div",{staticStyle:{display:"flex","align-items":"center","justify-content":"center"}},[t("el-empty",{attrs:{description:"您没有权限访问该页面~"}})],1)},r=[],s={name:"404",data(){return{}},computed:{},methods:{}},c=s,i=n(1656),l=(0,i.A)(c,u,r,!1,null,"6587632b",null),a=l.exports}}]);
+//# sourceMappingURL=254.7305af9a.js.map

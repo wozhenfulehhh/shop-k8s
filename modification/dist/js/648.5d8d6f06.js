@@ -1,0 +1,2 @@
+"use strict";(self["webpackChunkvue"]=self["webpackChunkvue"]||[]).push([[648],{2648:function(e,t,n){n.r(t),n.d(t,{default:function(){return l}});var s=function(){var e=this,t=e._self._c;return t("div",[t("div",{staticClass:"empty-container"},[t("el-empty",{attrs:{"image-size":400,image:n(6002),description:"404 找不到页面~"}})],1)])},a=[],i={name:"page-404",data(){return{}},created(){},methods:{}},r=i,u=n(1656),c=(0,u.A)(r,s,a,!1,null,"08e66c68",null),l=c.exports},6002:function(e,t,n){e.exports=n.p+"img/404.186f7447.svg"}}]);
+//# sourceMappingURL=648.5d8d6f06.js.map

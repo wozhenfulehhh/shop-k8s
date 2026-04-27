@@ -1,0 +1,32 @@
+# 方案 3 的示例：为当前的 PVC 手工创建指向 NFS 的 PV
+# 最推荐在多节点下使用的方案。应用此文件即可满足 PVC 且不怕节点漂移！
+
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: nfs-mysql-pv
+spec:
+  capacity:
+    storage: 5Gi                   # 满足 PVC 中的 5Gi 请求
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""             # 留空以自动匹配你的默认无类 PVC
+  nfs:
+    path: /data/nfs/mysql          # NFS 服务器上的共享目录
+    server: 192.168.200.20         # ⭐【重要】请将这里替换为你搭建了 NFS 服务的服务器 IP
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: nfs-backend-pv
+spec:
+  capacity:
+    storage: 2Gi                   # 满足 PVC 中的 2Gi 请求
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""             # 留空以自动匹配你的默认无类 PVC
+  nfs:
+    path: /data/nfs/backend        # NFS 服务器上的共享目录
+    server: 192.168.200.20         # ⭐【重要】请将这里替换为你搭建了 NFS 服务的服务器 IP
